@@ -1,0 +1,6 @@
+{
+  "name": "BastionIAM",
+  "description": "Cloud IAM posture management, least-privilege policy auditing, S3 bucket security inspection, automated threat detection, and compliance reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
