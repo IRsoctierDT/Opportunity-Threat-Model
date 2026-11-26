@@ -6,6 +6,10 @@ import {
   Severity,
   ThreatAlert,
 } from '../types/security';
+import {
+  ThreatHeatmap,
+  mapAlertToResourceGroup,
+} from './ThreatHeatmap';
 
 interface ThreatDetectionViewProps {
   alerts: ThreatAlert[];
@@ -43,21 +47,32 @@ export const ThreatDetectionView: React.FC<ThreatDetectionViewProps> = ({
 }) => {
   const [severityFilter, setSeverityFilter] = useState<'All' | Severity>('All');
   const [statusFilter, setStatusFilter] = useState<'All' | ThreatAlert['status']>('All');
+  const [selectedResourceGroup, setSelectedResourceGroup] = useState<string | null>(null);
   const [selectedAlertId, setSelectedAlertId] = useState<string>(alerts[0]?.id ?? '');
 
   const filteredAlerts = useMemo(() => {
     return alerts.filter((a) => {
       if (severityFilter !== 'All' && a.severity !== severityFilter) return false;
       if (statusFilter !== 'All' && a.status !== statusFilter) return false;
+      if (selectedResourceGroup && mapAlertToResourceGroup(a) !== selectedResourceGroup) {
+        return false;
+      }
       return true;
     });
-  }, [alerts, severityFilter, statusFilter]);
+  }, [alerts, severityFilter, statusFilter, selectedResourceGroup]);
 
   const selectedAlert =
     alerts.find((a) => a.id === selectedAlertId) ?? filteredAlerts[0] ?? alerts[0];
 
   return (
     <div className="space-y-6">
+      {/* D3.js Time-of-Day x Resource Impact Heatmap */}
+      <ThreatHeatmap
+        alerts={alerts}
+        selectedResourceGroup={selectedResourceGroup}
+        onSelectResourceGroup={setSelectedResourceGroup}
+      />
+
       {/* Live Stream Controls & Filters */}
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">

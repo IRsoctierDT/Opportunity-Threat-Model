@@ -10,6 +10,7 @@ import {
   FileText,
   GitBranch,
   Layers,
+  Network,
   ShieldAlert,
 } from 'lucide-react';
 import {
@@ -29,6 +30,7 @@ import {
   generateThreatModelMarkdown,
 } from '../data/threatModelData';
 import { downloadFile } from '../utils/securityEvaluations';
+import { AttackSurfaceGraph } from './AttackSurfaceGraph';
 
 interface ThreatModelViewProps {
   roles: IamRole[];
@@ -69,7 +71,7 @@ export const ThreatModelView: React.FC<ThreatModelViewProps> = ({
   attackPaths,
   onNavigate,
 }) => {
-  const [activeTab, setActiveTab] = useState<'architecture' | 'stride' | 'paths' | 'document'>('architecture');
+  const [activeTab, setActiveTab] = useState<'graph' | 'architecture' | 'stride' | 'paths' | 'document'>('graph');
   const [selectedBoundaryId, setSelectedBoundaryId] = useState<TrustBoundary['id']>('TB-2');
   const [strideFilter, setStrideFilter] = useState<'All' | StrideCategory>('All');
   const [boundaryFilter, setBoundaryFilter] = useState<'All' | TrustBoundary['id']>('All');
@@ -183,7 +185,8 @@ export const ThreatModelView: React.FC<ThreatModelViewProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-center gap-1 p-1 bg-stone-200/70 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-md self-start overflow-x-auto max-w-full">
           {[
-            { id: 'architecture', label: 'Architecture & Boundaries', icon: Layers },
+            { id: 'graph', label: 'Attack Surface Graph', icon: Network },
+            { id: 'architecture', label: 'Trust Boundaries', icon: Layers },
             { id: 'stride', label: 'STRIDE & Risk Ranking', icon: ShieldAlert },
             { id: 'paths', label: 'Attack Paths', icon: GitBranch },
             { id: 'document', label: 'Written Specification', icon: FileText },
@@ -226,6 +229,16 @@ export const ThreatModelView: React.FC<ThreatModelViewProps> = ({
           </button>
         </div>
       </div>
+
+      {/* TAB 0: D3.JS FORCE-DIRECTED ATTACK SURFACE GRAPH */}
+      {activeTab === 'graph' && (
+        <AttackSurfaceGraph
+          roles={roles}
+          grants={grants}
+          buckets={buckets}
+          onNavigate={onNavigate}
+        />
+      )}
 
       {/* TAB 1: ARCHITECTURAL BLUEPRINT & TRUST BOUNDARIES */}
       {activeTab === 'architecture' && (
