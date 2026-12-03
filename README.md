@@ -96,3 +96,21 @@ Cloud breaches rarely stem from a single isolated bug—they happen when **ident
 npm install
 npm run dev
 ```
+
+## Testing
+
+Unit tests use [Vitest](https://vitest.dev) and live in `tests/`.
+
+```bash
+npm test             # run once
+npm run test:watch   # re-run on change
+```
+
+`tests/securityEvaluations.test.ts` covers the IAM policy simulator in `src/utils/securityEvaluations.ts`: allow, explicit-deny precedence, implicit deny, and wildcard matching.
+
+### Run/debug configurations
+
+| IDE | Location | Configurations |
+|---|---|---|
+| VS Code / Cursor | `.vscode/launch.json` | Dev server, Open dashboard in Chrome, Tests (Vitest), Debug current test file |
+| PyCharm / WebStorm | `.run/*.run.xml` | Dev server, Tests (Vitest) |
