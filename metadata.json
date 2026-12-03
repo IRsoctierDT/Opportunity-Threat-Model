@@ -1,6 +1,6 @@
 {
-  "name": "BastionIAM",
-  "description": "Cloud IAM posture management, least-privilege policy auditing, S3 bucket security inspection, automated threat detection, and compliance reporting.",
+  "name": "Opportunity Threat Model",
+  "description": "Cloud security threat model and multi-cloud IAM posture workbench: trust boundary analysis, STRIDE threat enumeration, quantitative risk ranking, and mitigation verification across cloud identity, object storage, and pre-merge IaC policy gates.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

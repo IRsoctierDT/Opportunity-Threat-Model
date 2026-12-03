@@ -512,7 +512,7 @@ export function exportComplianceCsv(controls: ComplianceControlResult[]): void {
   ]);
   const csv = [header.join(','), ...rows.map((r) => r.join(','))].join('\n');
   downloadFile(
-    `bastioniam-compliance-report-${new Date().toISOString().slice(0, 10)}.csv`,
+    `opportunity-threat-model-compliance-report-${new Date().toISOString().slice(0, 10)}.csv`,
     csv,
     'text/csv;charset=utf-8;'
   );
