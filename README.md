@@ -4,6 +4,18 @@ A cloud security threat modeling specification and interactive multi-cloud IAM p
 
 ---
 
+## Dashboard Preview
+
+The workbench runs entirely in the browser as a deterministic simulation. To view it, run `npm install` and `npm run dev`, then open http://localhost:3000.
+
+![Threat model and STRIDE workbench](docs/preview/threat-model.png)
+
+![IAM and access](docs/preview/iam-access.png)
+
+![CI/CD policy gates](docs/preview/cicd-gates.png)
+
+---
+
 ## 1. What did you build?
 
 I built **Opportunity Threat Model**, a portfolio security engineering application combining a formal written cloud threat model with an interactive remediation and verification workbench:
