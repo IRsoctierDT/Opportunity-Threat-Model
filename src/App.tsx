@@ -47,7 +47,7 @@ import { CicdGatesView } from './components/CicdGatesView';
 import { ThreatDetectionView } from './components/ThreatDetectionView';
 import { ComplianceView } from './components/ComplianceView';
 
-const AVATAR_URL = '/src/assets/images/avatar_security_lead_1795724330710.jpg';
+const AVATAR_URL = `${import.meta.env.BASE_URL}src/assets/images/avatar_security_lead_1795724330710.jpg`;
 
 type TopDomain = 'threat-model' | 'identity' | 'storage' | 'cicd' | 'operations';
 

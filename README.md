@@ -4,6 +4,18 @@ A cloud security threat modeling specification and interactive multi-cloud IAM p
 
 ---
 
+## Dashboard Preview
+
+The workbench runs entirely in the browser as a deterministic simulation. To view it, run `npm install` and `npm run dev`, then open http://localhost:3000.
+
+![Threat model and STRIDE workbench](docs/preview/threat-model.png)
+
+![IAM and access](docs/preview/iam-access.png)
+
+![CI/CD policy gates](docs/preview/cicd-gates.png)
+
+---
+
 ## 1. What did you build?
 
 I built **Opportunity Threat Model**, a portfolio security engineering application combining a formal written cloud threat model with an interactive remediation and verification workbench:
@@ -84,3 +96,21 @@ Cloud breaches rarely stem from a single isolated bug—they happen when **ident
 npm install
 npm run dev
 ```
+
+## Testing
+
+Unit tests use [Vitest](https://vitest.dev) and live in `tests/`.
+
+```bash
+npm test             # run once
+npm run test:watch   # re-run on change
+```
+
+`tests/securityEvaluations.test.ts` covers the IAM policy simulator in `src/utils/securityEvaluations.ts`: allow, explicit-deny precedence, implicit deny, and wildcard matching.
+
+### Run/debug configurations
+
+| IDE | Location | Configurations |
+|---|---|---|
+| VS Code / Cursor | `.vscode/launch.json` | Dev server, Open dashboard in Chrome, Tests (Vitest), Debug current test file |
+| PyCharm / WebStorm | `.run/*.run.xml` | Dev server, Tests (Vitest) |

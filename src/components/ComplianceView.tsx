@@ -55,7 +55,7 @@ export const ComplianceView: React.FC<ComplianceViewProps> = ({
       controls: filteredControls,
     };
     downloadFile(
-      `bastioniam-evidence-bundle-${new Date().toISOString().slice(0, 10)}.json`,
+      `opportunity-threat-model-evidence-bundle-${new Date().toISOString().slice(0, 10)}.json`,
       JSON.stringify(payload, null, 2),
       'application/json'
     );
